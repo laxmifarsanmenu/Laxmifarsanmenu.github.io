@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Laxmi Farsan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandMaroon: '#721c24',
+                        brandGold: '#cca43b',
+                        brandCream: '#fdfbf7',
+                    }
+                }
+            }
+        }
+
+        // Logic for Day-based item visibility (Sunday vs. Weekday)
+        document.addEventListener("DOMContentLoaded", function() {
+            const today = new Date().getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+            const isSunday = today === 0;
+
+            const regularJalebi = document.getElementById('card-jalebi-regular');
+            const gheeJalebi = document.getElementById('card-jalebi-ghee');
+            const khandvi = document.getElementById('card-khandvi');
+
+            if (isSunday) {
+                // Sunday Schedule: Hide Regular Jalebi, Show Ghee Jalebi and Khandvi
+                if (regularJalebi) regularJalebi.style.display = 'none';
+                if (gheeJalebi) gheeJalebi.style.display = 'block';
+                if (khandvi) khandvi.style.display = 'block';
+            } else {
+                // Weekday Schedule: Show Regular Jalebi, Hide Ghee Jalebi and Khandvi
+                if (regularJalebi) regularJalebi.style.display = 'block';
+                if (gheeJalebi) gheeJalebi.style.display = 'none';
+                if (khandvi) khandvi.style.display = 'none';
+            }
+        });
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght=300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .heading-font { font-family: 'Marcellus', serif; }
+    </style>
+</head>
+<body class="bg-brandCream text-gray-800">
+
+    <!-- Snacks Menu Section -->
+    <section id="menu-section" class="py-20 bg-amber-50/40 border-t border-b border-orange-100/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-xs uppercase tracking-widest text-brandGold font-bold">Bhanjibhai Gathya Wala & Sons</span>
+                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-brandMaroon mt-1">Snacks Menu</h2>
+                <div class="w-24 h-0.5 bg-brandGold mx-auto mt-3"></div>
+            </div>
+            
+            <!-- Snacks Grid Layout -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <!-- Fafda Card -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://cf-images.assettype.com/saamtv%2F2025-05-24%2F92yeeapc%2FFafda-Recipe?rect=0%2C406%2C720%2C540&w=1200&h=900&auto=format%2Ccompress&fit=crop" alt="Fafda">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Fafda</h3>
+                </div>
+                
+                <!-- Jalebi (Regular) Card - Hidden on Sundays -->
+                <div id="card-jalebi-regular" class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKYI9-F039mI4l_YiKRmH2dN17J4MR9_Qdew8ZY66syFm7upd-ORXai71E&s=10" alt="Jalebi (Regular)">
+                        <span class="absolute top-2 right-2 bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200">Mon - Sat</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Jalebi (Regular)</h3>
+                </div>
+                
+                <!-- Vanela Gathya Card -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://www.nehascookbook.com/wp-content/uploads/2022/11/Vanela-gathiya-WS-500x500.jpg" alt="Vanela Gathya">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Vanela Gathya</h3>
+                </div>
+                
+                <!-- Jalebi (Ghee) Card - Shown only on Sundays -->
+                <div id="card-jalebi-ghee" class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img class="w-full h-full object-cover" src="https://static.toiimg.com/thumb/53099699.cms?width=1200&height=900" alt="Jalebi (Ghee)">
+                        <span class="absolute top-2 right-2 bg-brandMaroon text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Sunday Special</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Jalebi (Pure Ghee)</h3>
+                </div>
+
+                <!-- Khandvi Card - Shown only on Sundays -->
+                <div id="card-khandvi" class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center relative">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fpipingpotcurry.com%2Fwp-content%2Fuploads%2F2021%2F02%2FGujarati-Khandvi-Piping-Pot-Curry-2.jpg&f=1&nofb=1&ipt=7b6070f6727766dfcf235f4a5bcf0724cfaa260968fb00d76de0a2b323990c72" alt="Khandvi">
+                        <span class="absolute top-2 right-2 bg-brandMaroon text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Sunday Special</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Khandvi</h3>
+                </div>
+                
+                <!-- Khaman Card -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3UJlEHeKisuScn5pu3-7Ai_oaVMeQn9RU2OjC96NVKTDCVK5svTFeEiA&s=10" alt="Khaman">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Khaman</h3>
+                </div>
+                
+                <!-- Vadapav Card -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUVAnCf6oH7-t5ZGV7ZDElAK4AuWPLubLwzfVRUR_-Sg&s=10" alt="Vadapav">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Vadapav</h3>
+                </div>
+                
+                <!-- Samosa Card -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVnM9-UQkg8-slBwaHoqrVDM6shxKn8CXsOCObKs0G_UqIRG4MpQ71OZc&s=10" alt="Samosa">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Samosa</h3>
+                </div>
+                
+                <!-- Dahi Kachori Card -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQal3L1UC7c-AurL7Wvv7t52pZyPrl9GXHe-usHHWYKkdCek2cSpuqO-ng&s=10" alt="Dahi Kachori">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Dahi Kachori</h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Farsan Section -->
+    <section id="farsan-section" class="py-20 bg-white border-b border-orange-100/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-xs uppercase tracking-widest text-brandGold font-bold">Crispy & Crunchy Savories</span>
+                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-brandMaroon mt-1">Farsan Varieties</h2>
+                <div class="w-24 h-0.5 bg-brandGold mx-auto mt-3"></div>
+            </div>
+            
+            <!-- Farsan Grid Layout -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <!-- Papdi -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2F5.imimg.com%2Fdata5%2FSELLER%2FDefault%2F2023%2F12%2F370482623%2FKS%2FID%2FHM%2F187496276%2Fgujarati-papdi-1000x1000.png&f=1&nofb=1&ipt=65a6bff81d5fb508f5176014b4d54ad24c9aae7250cd1ec49ed28547c3ceafbc" alt="Papdi">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Papdi</h3>
+                </div>
+
+                <!-- Bhavnagri Gathiya (Thin) -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fheerson.com%2Fcdn%2Fshop%2Fproducts%2Fbhavnagarigathiya_shadow-Copy.jpg%3Fv%3D1646126562&f=1&nofb=1&ipt=c6344a31fdbd017329913d52301bcdd7b9297a899b6f430f2820659707649237" alt="Bhavnagri Gathiya (Thin)">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Bhavnagri Gathiya (Thin)</h3>
+                </div>
+
+                <!-- Bhavnagri Gathiya (Thick) -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftiimg.tistatic.com%2Ffp%2F1%2F003%2F750%2Fbhavnagari-gathiya-351.jpg&f=1&nofb=1&ipt=debe77a922bf323eb2c8cffa73676adf3e6ca3e113c15ec7d4eea3faa9b8ea7f" alt="Bhavnagri Gathiya (Thick)">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Bhavnagri Gathiya (Thick)</h3>
+                </div>
+
+                <!-- Tikha Gathiya -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2F5.imimg.com%2Fdata5%2FSELLER%2FDefault%2F2024%2F4%2F406661237%2FJI%2FJM%2FRW%2F142803604%2Ftikha-gathiya-namkeen-1000x1000.jpeg&f=1&nofb=1&ipt=1bbbf05edecf08a855724180b4e44e7e33090e0233f9f379f300913a0874adc5" alt="Tikha Gathiya">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Tikha Gathiya</h3>
+                </div>
+
+                <!-- Champakali Gathiya (Thin) -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Findiashopping.io%2Fcdn%2Fshop%2Ffiles%2FBestChampakaliGathiyaFromBholeGNamkeen.webp%3Fv%3D1753379489&f=1&nofb=1&ipt=a3ed0e30d6d555cf1dd0e638d0379f653eb29dae839d7456fc7203246fe1ea5c" alt="Champakali Gathiya (Thin)">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Champakali Gathiya (Thin)</h3>
+                </div>
+
+                <!-- Champakali Gathiya (Thick) -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fdukaan.b-cdn.net%2F700x700%2Fwebp%2Fupload_file_service%2F6b3d9b79-58ab-4dc2-8e88-83270dc702db%2Fchampakali.jpg&f=1&nofb=1&ipt=3901a59ff82ba2522d75da604a1b7c02b067015bda23e9140b229e13912e0fda" alt="Champakali Gathiya (Thick)">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Champakali Gathiya (Thick)</h3>
+                </div>
+
+                <!-- Lasun Chivda -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2F5.imimg.com%2Fdata5%2FJG%2FIW%2FMY-28147413%2Flasun-chivda.jpeg&f=1&nofb=1&ipt=8272779dad7ad94a6009d1fb5c39b050dca8cc89b8edea2a30c63168e803eb3f" alt="Lasun Chivda">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Lasun Chivda</h3>
+                </div>
+
+                <!-- Bakharvadi Small -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lonavalafoods.com%2Fcdn%2Fshop%2Fproducts%2FBhakarwadiSmall_1.jpg%3Fv%3D1611135204%26width%3D5500&f=1&nofb=1&ipt=c57f4bdc10372c4cecaa56bee744d4e5220fb4092d5c5bb842c984b9c8811efc" alt="Bakharvadi Small">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Bakharvadi (Small)</h3>
+                </div>
+
+                <!-- Bakharvadi Big -->
+                <div class="bg-white rounded-2xl p-4 text-center shadow-sm border border-gray-100 border-b-4 border-b-brandGold transform hover:-translate-y-1 transition duration-300">
+                    <div class="w-full h-44 bg-gray-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2F5.imimg.com%2Fdata5%2FCG%2FLL%2FMY-38313840%2Fbig-bhakarwadi-1000x1000.jpg&f=1&nofb=1&ipt=c3271dd31790bd986abe6dbcf7d96163049324e8c37fc02322d32e6c1fea94e2" alt="Bakharvadi Big">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 heading-font">Bakharvadi (Big)</h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
